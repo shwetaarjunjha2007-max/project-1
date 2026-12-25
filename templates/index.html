@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NirmaanOps - Construction Coordination</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/features.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark">N</span><div>NirmaanOps<small>Site coordination</small></div></div>
+    <nav id="nav">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#allocate">Allocate workers</a>
+      <a href="#trust">Site Truth Check</a>
+      <a href="#workers">Workers</a>
+      <a href="#field">Field entry</a>
+      <a href="#scenarios">Scenarios &amp; rules</a>
+      <a href="#settings">Settings</a>
+      <a href="#log">Change log</a>
+      <a href="#assumptions">How we calculate</a>
+    </nav>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <div><span id="live" class="pill ok">Live</span> <span id="asof" class="muted"></span></div>
+      <label class="who">Acting as
+        <select id="who">
+          <option>Project Manager</option><option>Site Supervisor</option><option>Accounts</option>
+        </select>
+      </label>
+    </header>
+    <main id="view" tabindex="-1"><p class="muted">Loading...</p></main>
+  </div>
+  <button id="chat-open" aria-controls="chat" aria-expanded="false">Ask assistant</button>
+  <section id="chat" aria-label="Smart Assistant" hidden>
+    <header><div><b>Smart Assistant</b><small>Works offline. Read only.</small></div>
+      <button id="chat-close" class="ghost" aria-label="Close assistant">✕</button></header>
+    <div id="chat-log" aria-live="polite"></div>
+    <div id="chat-chips"></div>
+    <form id="chat-form"><input name="q" maxlength="200" autocomplete="off" aria-label="Your question"
+      placeholder="Type your question"><button>Send</button></form>
+  </section>
+  <div id="toast" role="status" aria-live="polite"></div>
+  {% for name in ['core', 'dashboard', 'site', 'allocate', 'field', 'admin', 'trust', 'assistant'] %}
+  <script src="{{ url_for('static', filename='js/' ~ name ~ '.js') }}"></script>
+  {% endfor %}
+  <script>App.start();</script>
+</body>
+</html>
